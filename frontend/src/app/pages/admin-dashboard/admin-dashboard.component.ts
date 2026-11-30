@@ -260,12 +260,15 @@ export class AdminDashboardComponent implements OnInit {
 
 
   get totalCovers(): number {
-
-    return this.todayReservations.reduce(
-      (total, reservation) =>
-        total + reservation.partySize,
-      0
-    );
+    return this.todayReservations
+      .filter(reservation =>
+        !['Cancelled', 'Completed', 'Expired'].includes(reservation.status)
+      )
+      .reduce(
+        (total, reservation) =>
+          total + reservation.partySize,
+        0
+      );
   }
 
 
