@@ -8,7 +8,12 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const token = localStorage.getItem('aurelia_token');
 
-  const authReq = token
+  // Exclude login requests from automatic authentication redirects
+  const isLoginRequest =
+    req.url.includes('/auth/guest/login') ||
+    req.url.includes('/auth/admin/login');
+
+  const authReq = token && !isLoginRequest
     ? req.clone({
       setHeaders: {
         Authorization: `Bearer ${token}`
@@ -18,7 +23,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(authReq).pipe(
     catchError(error => {
-      if (error.status === 401 && token) {
+
+      if (error.status === 401 && token && !isLoginRequest) {
+
         let user: { role?: 'admin' | 'guest' } | null = null;
 
         try {
