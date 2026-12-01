@@ -68,16 +68,13 @@
     gap: 24px;
   }
   
-  .footer-links a {
+  .footer-links span {
     color: #444842;
     font-size: 12px;
     text-decoration: none;
     transition: color 0.15s ease;
   }
-  
-  .footer-links a:hover {
-    color: #1b1b1e;
-  }
+
   
   @media (max-width: 1000px) {
     .footer-grid {

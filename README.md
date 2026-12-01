@@ -1,6 +1,6 @@
-# Restaurant Management and Reservation System
+# Restaurant System
 
-A full-stack restaurant management and reservation system built using:
+A full-stack restaurant ordering, reservation and management system built using:
 
 - **Frontend:** Angular
 - **Backend:** Node.js / Express
